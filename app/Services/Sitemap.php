@@ -24,9 +24,19 @@ final class Sitemap
      */
     private const string VERSION_KEY = 'forum.sitemap.version';
 
+    /**
+     * Written here and not in the view: Blade only compiles what PHP's
+     * tokenizer reads as HTML, and with short_open_tag on (PHP's built-in
+     * default when there is no php.ini, as in the official images until one
+     * is copied) the "<?" of the declaration opens PHP code, even inside
+     * {!! !!}. The view reached PHP uncompiled and every /sitemap.xml was a
+     * ParseError.
+     */
+    private const string XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
+
     public function xml(): string
     {
-        return Cache::remember($this->key(), (int) config('forum.sitemap.cache_seconds'), fn (): string => view('sitemap', [
+        return Cache::remember($this->key(), (int) config('forum.sitemap.cache_seconds'), fn (): string => self::XML_DECLARATION."\n".view('sitemap', [
             'categories' => Category::query()->ordered()->get(['slug']),
             'threads' => Thread::query()
                 ->visibleTo(null)
