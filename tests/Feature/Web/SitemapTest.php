@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 /**
@@ -58,6 +59,24 @@ it('leaves out every thread the public may not see', function () {
     $threads = array_values(array_filter(array_keys(sitemap($this)), fn (string $url): bool => str_contains($url, '/t/')));
 
     expect($threads)->toBe([url("/t/{$public->slug}")]);
+});
+
+it('opens with the XML declaration', function () {
+    expect($this->get('/sitemap.xml')->assertOk()->getContent())
+        ->toStartWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
+});
+
+it('keeps "<?" out of every view, which short_open_tag would read as PHP', function () {
+    // Blade compiles only what PHP's tokenizer reads as HTML. With
+    // short_open_tag on, PHP's built-in default when there is no php.ini, a
+    // "<?" that does not start "<?php" opens PHP code: the sitemap's XML
+    // declaration, written in the view even inside {!! !!}, reached PHP
+    // uncompiled and /sitemap.xml was a ParseError. CI and the images run
+    // PHP with it off, so rendering cannot show it; the views can be read.
+    foreach (File::allFiles(resource_path('views')) as $view) {
+        expect(preg_match('/<\?(?!php\b)/i', $view->getContents()))
+            ->toBe(0, "{$view->getRelativePathname()} holds a \"<?\" that short_open_tag would take for PHP");
+    }
 });
 
 it('lists the most recently active threads first, up to its limit', function () {
