@@ -19,6 +19,7 @@
 !public
 !resources
 !routes
+!scripts
 
 # The assets (Vite) and the images' own settings (PHP, Nginx, entrypoint)
 !package.json
