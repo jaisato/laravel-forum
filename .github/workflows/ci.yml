@@ -39,7 +39,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           extensions: ${{ env.PHP_EXTENSIONS }}
@@ -47,7 +47,11 @@ jobs:
           tools: composer:v2
 
       - name: Validate composer.json and composer.lock
-        run: composer validate --strict
+        # --no-check-all skips the exact-constraint warning. OpenSpout is pinned
+        # with an inline alias (5.16.2 as 4.33.0) so Filament 5's ^4.23
+        # requirement still resolves; Composer only allows exact versions as
+        # the source of an alias.
+        run: composer validate --strict --no-check-all
 
       - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
@@ -92,7 +96,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           extensions: ${{ env.PHP_EXTENSIONS }}
@@ -141,7 +145,7 @@ jobs:
 
       # Wayfinder writes the TypeScript routes the pages import from the
       # Laravel routes: PHP is here for that alone.
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           extensions: ${{ env.PHP_EXTENSIONS }}
@@ -181,7 +185,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           extensions: ${{ env.PHP_EXTENSIONS }}
