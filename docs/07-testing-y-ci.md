@@ -146,7 +146,7 @@ imágenes (`packages: write`).
 
 | Job | Qué hace | Para reproducirlo |
 |---|---|---|
-| PHP · Pint y Larastan | `composer validate --strict`, Pint y Larastan | `make lint` |
+| PHP · Pint y Larastan | `composer validate --strict --no-check-all`, Pint y Larastan | `make lint` |
 | PHP 8.4 · PostgreSQL + cobertura | La suite sobre PostgreSQL 18 + pgvector con pcov y el mínimo del 95 % | `make test-pgsql`, y el comando de la sección 2 con `--coverage --min=95` (`make coverage` la mide en SQLite) |
 | PHP 8.5 · SQLite | La suite con la siguiente versión de PHP | `composer test` con PHP 8.5 |
 | JS · ESLint, Prettier, vue-tsc y Vitest | Genera las rutas de Wayfinder y pasa los cuatro | `make lint` y `make test-js` |

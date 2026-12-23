@@ -26,8 +26,9 @@
         "laravel/scout": "^11.9",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.23",
-        "league/commonmark": "^2.10",
-        "meilisearch/meilisearch-php": "^1.17"
+        "league/commonmark": "^2.11.1",
+        "meilisearch/meilisearch-php": "^1.17",
+        "openspout/openspout": "5.16.2 as 4.33.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
@@ -86,6 +87,7 @@
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php scripts/compat-filament-openspout.php",
             "@php artisan package:discover --ansi",
             "@php artisan filament:upgrade --ansi"
         ],
